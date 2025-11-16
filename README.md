@@ -22,6 +22,12 @@ pip install -r requirements.txt
 python examples/run_relaxation.py
 ```
 
+Also, this repository needs to be added in the PYTHONPATH in your environment:
+
+```bash
+export PYTHONPATH="/path/to/GeneralCirculationModel:$PYTHONPATH"
+```
+
 To visualize the flow interacting with bottom topography, install
 ``matplotlib`` and run the topographic wave example. The script saves a PNG
 figure to `figure/topographic_wave.png`, creating the directory if needed so
