@@ -22,6 +22,15 @@ pip install -r requirements.txt
 python examples/run_relaxation.py
 ```
 
+If your environment cannot download build dependencies (for example, behind a
+restrictive proxy), you can install the repository without `pip` by writing a
+`.pth` file that points Python to the local source tree:
+
+```bash
+python scripts/install_local.py
+python examples/run_relaxation.py
+```
+
 To visualize the flow interacting with bottom topography, install
 ``matplotlib`` and run the topographic wave example. The script saves a PNG
 figure to `figure/topographic_wave.png`, creating the directory if needed so
