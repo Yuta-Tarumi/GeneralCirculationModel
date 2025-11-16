@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
+from matplotlib import animation
 import numpy as np
 from pathlib import Path
 import jax.numpy as jnp
@@ -48,6 +49,8 @@ def main() -> None:
     result = model.run(initial_state, dt=180.0, num_steps=360, output_interval=12)
     final_eta = result.states.eta[-1]
 
+    eta_series = [np.asarray(eta) for eta in result.states.eta]
+
     x_km = grid.x / 1000.0
     y_km = grid.y / 1000.0
     X, Y = jnp.meshgrid(x_km, y_km, indexing="ij")
@@ -81,6 +84,40 @@ def main() -> None:
     output_path = figure_dir / "topographic_wave.png"
     fig.savefig(output_path, dpi=150)
     print(f"Saved visualization to {output_path.relative_to(Path.cwd())}")
+
+    fig_anim, ax_anim = plt.subplots(figsize=(6, 4))
+    topo_anim = [
+        ax_anim.contour(
+            X, Y, mountain_plot.T, colors="k", linewidths=0.6, levels=10
+        )
+    ]
+    contour_anim = [
+        ax_anim.contourf(
+            X, Y, eta_series[0].T, levels=levels_eta, cmap="RdBu_r"
+        )
+    ]
+    fig_anim.colorbar(contour_anim[0], ax=ax_anim, label="Surface height anomaly (m)")
+    ax_anim.set_title("Surface height anomaly")
+    ax_anim.set_xlabel("x (km)")
+    ax_anim.set_ylabel("y (km)")
+
+    def update(frame: int):
+        contour_anim[0].remove()
+        topo_anim[0].remove()
+        contour_anim[0] = ax_anim.contourf(
+            X, Y, eta_series[frame].T, levels=levels_eta, cmap="RdBu_r"
+        )
+        topo_anim[0] = ax_anim.contour(
+            X, Y, mountain_plot.T, colors="k", linewidths=0.6, levels=10
+        )
+        return []
+
+    anim = animation.FuncAnimation(
+        fig_anim, update, frames=len(eta_series), interval=50, blit=False
+    )
+    animation_path = figure_dir / "topographic_wave.mp4"
+    anim.save(animation_path, dpi=150, fps=10)
+    print(f"Saved animation to {animation_path.relative_to(Path.cwd())}")
 
 
 if __name__ == "__main__":
