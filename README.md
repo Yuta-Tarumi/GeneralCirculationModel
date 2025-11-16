@@ -14,10 +14,11 @@ building intuition for atmospheric or oceanic flows.
 
 ## Getting started
 
-Install the project dependencies (JAX and pytest) in your preferred Python
-environment and run the example integration:
+Install the project dependencies with a single command and run the example
+integration:
 
 ```bash
+pip install -r requirements.txt
 python examples/run_relaxation.py
 ```
 
