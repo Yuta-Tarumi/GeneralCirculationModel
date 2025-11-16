@@ -1,4 +1,8 @@
-jax
-jaxlib
-matplotlib
-pytest
+# Core numerical backend (CPU build from PyPI)
+jax[cpu]>=0.4.26
+
+# Plotting for example scripts
+matplotlib>=3.7
+
+# Test runner
+pytest>=7.4
