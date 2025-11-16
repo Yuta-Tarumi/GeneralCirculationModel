@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
+import numpy as np
 from pathlib import Path
 import jax.numpy as jnp
 
@@ -53,15 +54,22 @@ def main() -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5), sharex=True, sharey=True)
 
-    levels_eta = jnp.linspace(final_eta.min(), final_eta.max(), 21)
-    contour_eta = ax1.contourf(X, Y, final_eta.T, levels=levels_eta, cmap="RdBu_r")
-    ax1.contour(X, Y, mountain.T, colors="k", linewidths=0.6, levels=10)
+    eta_plot = np.asarray(final_eta)
+    mountain_plot = np.asarray(mountain)
+
+    levels_eta = jnp.linspace(jnp.min(final_eta), jnp.max(final_eta), 21)
+    contour_eta = ax1.contourf(
+        X, Y, eta_plot.T, levels=levels_eta, cmap="RdBu_r"
+    )
+    ax1.contour(X, Y, mountain_plot.T, colors="k", linewidths=0.6, levels=10)
     fig.colorbar(contour_eta, ax=ax1, label="Surface height anomaly (m)")
     ax1.set_title("Final surface height")
     ax1.set_xlabel("x (km)")
     ax1.set_ylabel("y (km)")
 
-    contour_topo = ax2.contourf(X, Y, mountain.T, levels=15, cmap="Greens")
+    contour_topo = ax2.contourf(
+        X, Y, mountain_plot.T, levels=15, cmap="Greens"
+    )
     fig.colorbar(contour_topo, ax=ax2, label="Topography (m)")
     ax2.set_title("Prescribed mountain")
     ax2.set_xlabel("x (km)")
