@@ -50,3 +50,15 @@ pytest
 
 The example script prints basic energetics diagnostics while integrating a
 Gaussian height perturbation subject to weak thermal relaxation.
+
+### Earth-like SPEEDY-inspired test
+
+An additional example sets up an Earth-like integration inspired by the SPEEDY
+model's default horizontal and vertical resolution (8×48×96) on a flat planet
+with a 40,000 km equatorial circumference. Orography, sea surface temperature,
+and diurnal solar forcing are ignored while the beta-plane dynamical core and
+thermal relaxation are retained:
+
+```bash
+python examples/earth_like_test.py
+```
