@@ -1,8 +1,5 @@
-# Core numerical backend (CPU build from PyPI)
-jax[cpu]>=0.4.26
+# Install the local GCM package along with its core dependencies
+-e .
 
-# Plotting for example scripts
-matplotlib>=3.7
-
-# Test runner
+# Test runner for validating the implementation
 pytest>=7.4
